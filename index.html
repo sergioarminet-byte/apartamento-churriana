@@ -56,6 +56,7 @@ label{font-weight:600;display:grid;gap:6px}select{min-height:48px;font:16px Figt
 .zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}.zone img{border-radius:10px}
 .dist{list-style:none;margin:24px 0 0;padding:0}.dist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.dist b{white-space:nowrap}
 .steps{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.steps p{margin-top:4px}
+#admin{background:var(--off);min-height:100vh}.modo-admin>:not(#admin){display:none!important}#admin h3{margin:28px 0 8px}#admin table{border-collapse:collapse;width:100%;max-width:720px}#admin td,#admin th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}#admin td.n{text-align:right;white-space:nowrap}.ad-bot{display:flex;flex-wrap:wrap;gap:10px}.ad-sec{background:var(--card,#fff);color:var(--ink);border:1px solid var(--line)}.ad-sec:hover{background:var(--line)}.ad-nota{color:var(--soft);margin-top:24px}
 footer{background:var(--blue);color:#fff}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:center}
 .hero .btn:focus-visible,nav a:focus-visible,.idioma button:focus-visible{outline-color:#fff;outline-offset:-3px}
 @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero img{aspect-ratio:3/2;height:auto;order:-1}.hero>div{padding-right:max(5vw,16px)}.book,.zone{grid-template-columns:1fr}.eq{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}}
@@ -80,6 +81,13 @@ footer{background:var(--blue);color:#fff}footer .in{display:flex;flex-wrap:wrap;
 <div class="ochre" style="padding:0 max(5vw,16px)"><ul class="facts">
   <li data-t><b>Dos dormitorios</b>Uno doble y otro con camas individuales</li><li data-t><b>Hasta cinco</b>personas</li><li data-t><b>Garaje incluido</b>en el mismo edificio</li><li data-t><b>Planta baja</b>con patio comunitario peatonal</li>
 </ul></div>
+<section class="band" id="admin" hidden aria-labelledby="ad-t"><div class="in">
+  <h2 id="ad-t">Administración</h2>
+  <p id="ad-estado" role="status">Leyendo la hoja…</p>
+  <p class="ad-bot"><a class="btn" id="ad-hoja" target="_blank" rel="noopener">Abrir la hoja de precios</a><button type="button" class="btn ad-sec" id="ad-rec">Volver a leer</button><a class="btn ad-sec" href="#">Ver la web</a></p>
+  <div id="ad-datos"></div>
+  <p class="ad-nota">Solo pueden cambiar precios los correos que estén como Editor en la hoja. Para añadir a alguien: abre la hoja, pulsa Compartir, escribe su correo y elige Editor.</p>
+</div></section>
 <main>
 <section class="band" id="piso" style="padding-inline:0">
   <div style="padding:0 max(5vw,16px)"><div class="in top"><h2 data-t>El piso por dentro</h2><div class="arrows"><button id="ant" aria-label="Foto anterior">←</button><button id="sig" aria-label="Foto siguiente">→</button></div></div></div>
@@ -145,13 +153,13 @@ async function deLaHoja(){
   if(!bien(sem,20,1500)||!bien(fin,20,1500)||!bien(lim,0,500)||!bien(min,1,30)||!bien(ant,0,60))throw 0;
   const noches={},d=new Date(),f=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
   for(let i=0;i<400;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);noches[f(x)]=x.getDay()==5||x.getDay()==6?fin:sem}
-  for(const [a,b,p] of es){const de=dia(a),ha=dia(b),pr=num(p);if(!de||!ha||!bien(pr,20,3000))continue;
+  const esp=[];for(const [a,b,p,m] of es){const de=dia(a),ha=dia(b),pr=num(p);if(!de||!ha||!bien(pr,20,3000))continue;esp.push([de,ha,pr,String(m||'')]);
     for(const k in noches)if(k>=de&&k<=ha)noches[k]=pr}
   const ocupado=oc.map(([a,b])=>[dia(a),dia(b)]).filter(([a,b])=>a&&b&&b>a);
-  return{noches,ocupado,minimo:min,limpieza:lim,antelacion:ant,whatsapp:String(v('whatsapp')||'').replace(/\D/g,'')};
+  return{fuente:'hoja',semana:sem,finde:fin,especiales:esp,noches,ocupado,minimo:min,limpieza:lim,antelacion:ant,whatsapp:String(v('whatsapp')||'').replace(/\D/g,'')};
 }
 let T=null;try{T=await deLaHoja()}catch(e){T=null}
-if(!T){const W=window.TARIFAS||{noches:{},ocupado:[],minimo:2,limpieza:0};T={...W,antelacion:0,whatsapp:''}}
+if(!T){const W=window.TARIFAS||{noches:{},ocupado:[],minimo:2,limpieza:0};T={...W,fuente:'guardado',antelacion:0,whatsapp:''}}
 // Teléfono de WhatsApp si no viene de la hoja: con prefijo y sin espacios, p. ej. 34600111222
 const WHATSAPP=T.whatsapp||'';
 const ANTELACION=T.antelacion; // días de antelación mínima para llegar
@@ -293,6 +301,28 @@ function pon(l){
 for(const x of['es','en'])$('l-'+x).onclick=()=>{pon(x);try{localStorage.setItem('idioma',x)}catch{}};
 let guardado=null;try{guardado=localStorage.getItem('idioma')}catch{}
 pon(location.hash==='#en'?'en':guardado==='es'||guardado==='en'?guardado:/^(es|ca|gl|eu)/i.test(navigator.language||'es')?'es':'en');
+
+// ---- Entrada de administración: dirección de la web terminada en #admin ----
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const dmy=s=>fecha(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const eur=n=>n.toLocaleString('es-ES')+' €';
+function tabla(cab,filas,num){const t=el('table'),h=t.createTHead().insertRow();cab.forEach(c=>h.append(el('th',c)));const b=t.createTBody();
+  for(const f of filas){const r=b.insertRow();f.forEach((c,i)=>r.append(el('td',c,num.includes(i)?'n':null)))}return t}
+function admin(){
+  const ver=location.hash==='#admin';$('admin').hidden=!ver;document.body.classList.toggle('modo-admin',ver);if(!ver)return;scrollTo(0,0);
+  $('ad-hoja').href=HOJA?`https://docs.google.com/spreadsheets/d/${HOJA}/edit`:'#';
+  $('ad-estado').textContent=T.fuente==='hoja'?'La web está usando los precios de la hoja, leídos ahora mismo.':`La hoja no responde o tiene algún error (por ejemplo, una pestaña con otro nombre). La web está usando los últimos precios guardados${T.actualizado?', del '+dmy(T.actualizado):''}.`;
+  const d=$('ad-datos');d.replaceChildren();
+  d.append(el('h3','Ajustes'),tabla(['Ajuste','Valor'],[
+    ...(T.fuente==='hoja'?[['Noche de domingo a jueves',eur(T.semana)],['Noche de viernes y sábado',eur(T.finde)]]:[]),
+    ['Limpieza',eur(LIMPIEZA)],['Mínimo de noches',String(MIN_NOCHES)],['Días de antelación',String(ANTELACION)],['WhatsApp',WHATSAPP||'Sin número: no se pueden pedir reservas']],[]));
+  if(T.fuente==='hoja'){const e=T.especiales.filter(x=>x[1]>=hoy).sort((a,b)=>a[0]<b[0]?-1:1);
+    d.append(el('h3','Precios especiales'),e.length?tabla(['Primera noche','Última noche','Precio por noche','Motivo'],e.map(x=>[dmy(x[0]),dmy(x[1]),eur(x[2]),x[3]]),[2]):el('p','No hay precios especiales de hoy en adelante.'))}
+  const o=OCUPADO.filter(x=>x[1]>hoy).sort((a,b)=>a[0]<b[0]?-1:1);
+  d.append(el('h3','Días ocupados'),o.length?tabla(['Entrada','Salida'],o.map(x=>[dmy(x[0]),dmy(x[1])]),[]):el('p','No hay días ocupados de hoy en adelante.'));
+}
+$('ad-rec').onclick=()=>location.reload();
+addEventListener('hashchange',admin);admin();
 })();
 </script>
 </body>
