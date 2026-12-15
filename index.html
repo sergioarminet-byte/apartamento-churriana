@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apartamento Céntrico Churriana</title>
+<meta name="claude:search" content="Web de reserva directa de un apartamento turístico en Churriana de la Vega, junto a Granada. Muestra fotos, equipamiento, precios y un calendario de días libres donde se eligen las fechas y se piden por WhatsApp. En español y en inglés (holiday flat near Granada). Fondo blanco con azul de cerámica granadina y ocre.">
+<meta name="description" content="Apartamento de 2 dormitorios en Churriana de la Vega, junto a Granada. Mira los días libres y reserva directamente con el propietario.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#16204a,#eef1ff);--soft:light-dark(#54608a,#aab4dc);--line:light-dark(#d5dbef,#33407a);--card:light-dark(#fff,#172046);--blue:#2443a6;--link:light-dark(#2443a6,#a9bbff);--ochre:light-dark(#f7cf95,#4a3516);--ochreink:light-dark(#3a2508,#ffe6c2);--accent:#b8431f;--off:light-dark(#eceff8,#101838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:18px;margin:0}p{margin:0;max-width:65ch}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:600 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#9c3516}.btn[aria-disabled=true]{background:var(--off);color:var(--soft);cursor:default}
+header{background:var(--blue);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:14px max(5vw,16px)}
+nav b{font:400 20px "Young Serif",serif;margin-right:auto}nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.idioma{display:inline-flex;border:1px solid #9fb2f2;border-radius:8px;overflow:hidden}.idioma button{min-width:44px;min-height:44px;border:0;background:none;color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer}.idioma [aria-pressed=true]{background:#fff;color:#2443a6}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);min-height:min(600px,76vh)}
+.hero>div{padding:clamp(28px,5vw,72px) clamp(20px,4vw,56px) clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+.hero p{font-size:19px;color:#e3e9ff}.hero img{width:100%;height:100%;object-fit:cover}
+.tiles{height:36px;background:#fff;display:block;width:100%}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0 auto;padding:26px 0;max-width:1180px}
+.facts b{display:block;font:400 clamp(20px,2.4vw,26px)/1.3 "Young Serif",serif}.ochre{background:var(--ochre);color:var(--ochreink)}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(84vw,720px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 12px;scroll-padding-left:max(5vw,16px)}
+.gal figure{margin:0;scroll-snap-align:start}.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+figcaption{padding-top:8px;color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;flex:none}
+.arrows button:disabled{opacity:.35;cursor:default}
+.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:30px}.eq p{color:var(--soft);margin-top:4px}
+#reservar{background:light-dark(#eaf0ff,#0a1029)}
+.book{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.panel{background:var(--card);border-radius:12px;padding:clamp(16px,2.4vw,28px)}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:32px}.months h3{text-align:center;margin-bottom:10px}.months h3::first-letter{text-transform:uppercase}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center}.days span{font-size:14px;color:var(--soft);padding:4px 0}
+.days button{height:46px;border:0;padding:0;background:none;color:var(--ink);font:500 16px Figtree,sans-serif;cursor:pointer;border-radius:8px}
+.days button:hover:enabled{box-shadow:inset 0 0 0 2px var(--link)}
+.days button:disabled{color:var(--soft);opacity:.55;cursor:default}.days button.ocu:disabled{background:var(--off);opacity:.8;text-decoration:line-through;border-radius:0}
+.days .mid{background:light-dark(#d4deff,#2c3b7c);border-radius:0}.days .end{background:var(--blue);color:#fff}
+.calbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.sum{display:grid;gap:16px}.sum dl{margin:0;display:grid;gap:8px}.sum dl div{display:flex;justify-content:space-between;gap:12px}.sum dt{color:var(--soft)}.sum dd{margin:0;font-weight:600;text-align:right}
+.tot{border-top:1px solid var(--line);padding-top:12px}.tot dd{font:700 30px/1.2 Figtree,sans-serif}
+label{font-weight:600;display:grid;gap:6px}select{min-height:48px;font:16px Figtree,sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.small{font-size:15px;color:var(--soft)}.plain{border:0;background:none;color:var(--link);font:600 16px Figtree,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer;padding:0;justify-self:start}
+.zone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}.zone img{border-radius:10px}
+.dist{list-style:none;margin:24px 0 0;padding:0}.dist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}.dist b{white-space:nowrap}
+.steps{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.steps p{margin-top:4px}
+footer{background:var(--blue);color:#fff}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:center}
+.hero .btn:focus-visible,nav a:focus-visible,.idioma button:focus-visible{outline-color:#fff;outline-offset:-3px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}.hero img{aspect-ratio:3/2;height:auto;order:-1}.hero>div{padding-right:max(5vw,16px)}.book,.zone{grid-template-columns:1fr}.eq{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.months{grid-template-columns:1fr}.months>div+div{display:none}.eq,.steps{grid-template-columns:1fr}nav b{flex:1 1 calc(100% - 130px);order:-2;font-size:19px;line-height:1.2}.idioma{order:-1}}
+@media(max-width:360px){.facts b{font-size:17px}h2{font-size:24px}.top .arrows{flex:none}.dist b{white-space:normal;text-align:right}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Principal"><b>Apartamento Céntrico Churriana</b><a data-t href="#piso">El piso</a><a data-t href="#reservar">Fechas y precios</a><a data-t href="#zona">La zona</a><span class="idioma" role="group" aria-label="Idioma / Language"><button id="l-es" lang="es" aria-label="Español">ES</button><button id="l-en" lang="en" aria-label="English">EN</button></span></nav>
+  <div class="hero">
+    <div>
+      <h1 data-t>Tu casa junto a Granada, con sitio para aparcar</h1>
+      <p data-t>Piso de dos dormitorios en el centro de Churriana de la Vega. Reservas directamente con el propietario, sin comisiones de plataformas.</p>
+      <a class="btn" data-t href="#reservar">Ver días libres</a>
+    </div>
+    <img src="fotos/comedor.jpg" alt="Salón comedor con mesa para cuatro, sofá grande y ventana al fondo" width="1440" height="960">
+  </div>
+</header>
+<svg class="tiles" aria-hidden="true"><defs><pattern id="t" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M18 3c5 6 5 9 0 15-5-6-5-9 0-15zM18 33c5-6 5-9 0-15-5 6-5 9 0 15zM3 18c6-5 9-5 15 0-6 5-9 5-15 0zM33 18c-6-5-9-5-15 0 6 5 9 5 15 0z" fill="#2443a6"/><path d="M0 0h7a7 7 0 0 1-7 7zM36 0v7a7 7 0 0 1-7-7zM0 36v-7a7 7 0 0 1 7 7zM36 36h-7a7 7 0 0 1 7-7z" fill="#3f8f5b"/></pattern></defs><rect width="100%" height="36" fill="url(#t)"/></svg>
+<div class="ochre" style="padding:0 max(5vw,16px)"><ul class="facts">
+  <li data-t><b>Dos dormitorios</b>Uno doble y otro con camas individuales</li><li data-t><b>Hasta cinco</b>personas</li><li data-t><b>Garaje incluido</b>en el mismo edificio</li><li data-t><b>Planta baja</b>con patio comunitario peatonal</li>
+</ul></div>
+<main>
+<section class="band" id="piso" style="padding-inline:0">
+  <div style="padding:0 max(5vw,16px)"><div class="in top"><h2 data-t>El piso por dentro</h2><div class="arrows"><button id="ant" aria-label="Foto anterior">←</button><button id="sig" aria-label="Foto siguiente">→</button></div></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Fotos del apartamento"></div>
+  <div style="padding:0 max(5vw,16px)"><div class="in eq">
+    <div><h3 data-t>Cocina completa</h3><p data-t>Horno, microondas, frigorífico, tostadora, hervidor y cafeteras italiana y Dolce Gusto.</p></div>
+    <div><h3 data-t>Fresco en verano</h3><p data-t>Aire acondicionado en el salón y en el dormitorio doble, y ventiladores de techo.</p></div>
+    <div><h3 data-t>Para trabajar</h3><p data-t>Wifi, escritorio y un ordenador con Windows que puedes usar.</p></div>
+    <div><h3 data-t>Para los niños</h3><p data-t>Consola Wii con juegos como Wii Sports.</p></div>
+    <div><h3 data-t>Baño con bañera</h3><p data-t>Secador y toallas preparadas para tu llegada.</p></div>
+    <div><h3 data-t>Entrada a tu ritmo</h3><p data-t>Recoges las llaves por tu cuenta, sin esperar a nadie.</p></div>
+  </div></div>
+</section>
+<section class="band" id="reservar"><div class="in">
+  <h2 data-t>Elige tus fechas</h2>
+  <p data-t style="margin-top:12px">Toca el día de llegada y después el de salida. Los días tachados están ocupados y los grises no se pueden elegir.</p>
+  <div class="book">
+    <div class="panel"><div class="calbar arrows"><button id="mesant" aria-label="Mes anterior">←</button><span class="small" id="aviso" role="status"></span><button id="messig" aria-label="Mes siguiente">→</button></div><div class="months" id="cal"></div></div>
+    <div class="panel sum">
+      <dl><div><dt data-t>Llegada</dt><dd id="r1">Elige el día</dd></div><div><dt data-t>Salida</dt><dd id="r2">Elige el día</dd></div><div><dt data-t>Noches</dt><dd id="r3">–</dd></div><div><dt data-t>Limpieza</dt><dd id="r5"></dd></div><div class="tot"><dt data-t>Total</dt><dd id="r4">–</dd></div></dl>
+      <label for="pers"><span data-t>Personas</span><select id="pers"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <a class="btn" id="wa" data-t aria-disabled="true">Pedir por WhatsApp</a>
+      <button class="plain" id="borrar" data-t>Borrar fechas</button>
+      <p class="small" data-t>Pedir fechas no te compromete ni te cobra nada. El propietario te confirma el precio y la disponibilidad antes de reservar.</p>
+    </div>
+  </div>
+  <ol class="steps"><li><h3 data-t>Pides las fechas</h3><p data-t>Se abre WhatsApp con el mensaje ya escrito.</p></li><li><h3 data-t>El propietario confirma</h3><p data-t>Te responde y te explica cómo pagar la reserva.</p></li><li><h3 data-t>Recibes las indicaciones</h3><p data-t>Antes de llegar te enviamos cómo entrar y dónde aparcar.</p></li></ol>
+</div></section>
+<section class="band" id="zona"><div class="in zone">
+  <img src="fotos/fachada.jpg" alt="Fachada del edificio, de ladrillo y color ocre, bajo un cielo azul" width="1440" height="960" loading="lazy">
+  <div><h2 data-t>Duermes tranquilo y Granada queda al lado</h2><p data-t style="margin-top:14px">Churriana es un pueblo de la Vega de Granada, con tiendas y bares a pie y autobús a la capital.</p>
+  <ul class="dist"><li data-t>Centro de Granada<b>unos 15 min en coche</b></li><li data-t>Alhambra<b>unos 20 min</b></li><li data-t>Aeropuerto<b>unos 15 min</b></li><li data-t>Sierra Nevada<b>unos 45 min</b></li><li data-t>Playa de Salobreña<b>unos 50 min</b></li></ul></div>
+</div></section>
+</main>
+<footer class="band" style="padding-block:36px"><div class="in"><p><b>Apartamento Céntrico Churriana</b><br>Churriana de la Vega, Granada</p><p data-t>Vivienda de uso turístico<br>Registro de Turismo de Andalucía: VUT/GR/09578</p><a class="btn" data-t href="#reservar">Ver días libres</a></div></footer>
+<script src="tarifas.js"></script>
+<script>
+(async()=>{
+// ---- Hoja de Google con los precios ----
+// Número de la hoja (lo que va entre /d/ y /edit en su dirección). Vacío: se usan los precios de tarifas.js.
+const HOJA='1ThBQjuikeB_VSZFBUoGdQCz84Wc8SE779T4DQZ1_pJY';
+// Lee la hoja «Ajustes», «Precios especiales» y «Ocupado». Si falla o tarda, usa tarifas.js.
+async function deLaHoja(){
+  if(!HOJA)return null;
+  const CAB={'Ajustes':'ajuste','Precios especiales':'primera noche','Ocupado':'entrada'};
+  const csv=t=>{const f=[];let r=[''],q=false;for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'&&t[i+1]=='"'){r[r.length-1]+='"';i++}else if(c=='"')q=false;else r[r.length-1]+=c}
+    else if(c=='"')q=true;else if(c==',')r.push('');else if(c=='\n'){f.push(r);r=['']}else if(c!='\r')r[r.length-1]+=c}
+    if(r.length>1||r[0])f.push(r);return f};
+  const pide=async n=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);
+    try{const u=HOJA.startsWith('./')?`${HOJA}${encodeURIComponent(n)}.csv`:`https://docs.google.com/spreadsheets/d/${HOJA}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(n)}`;
+      const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;const f=csv(await r.text());
+      // Si la pestaña no existe, Google devuelve otra: se comprueba la cabecera.
+      if(String(f[0]?.[0]||'').trim().toLowerCase()!==CAB[n])throw 0;return f.slice(1)}finally{clearTimeout(tm)}};
+  const num=v=>{const n=Number(String(v).replace(/[€\s]/g,'').replace(',','.'));return isFinite(n)?n:NaN};
+  const dia=v=>{v=String(v).trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+    m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:null};
+  const [aj,es,oc]=await Promise.all(['Ajustes','Precios especiales','Ocupado'].map(pide));
+  const A={};for(const [k,v] of aj)A[String(k).trim().toLowerCase()]=v;
+  const v=k=>A[Object.keys(A).find(x=>x.startsWith(k))];
+  const sem=num(v('precio noche de domingo')),fin=num(v('precio noche de viernes')),lim=num(v('limpieza')),min=num(v('mínimo')),ant=num(v('días de antelación'))||0;
+  const bien=(n,a,b)=>n>=a&&n<=b;
+  if(!bien(sem,20,1500)||!bien(fin,20,1500)||!bien(lim,0,500)||!bien(min,1,30)||!bien(ant,0,60))throw 0;
+  const noches={},d=new Date(),f=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+  for(let i=0;i<400;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);noches[f(x)]=x.getDay()==5||x.getDay()==6?fin:sem}
+  for(const [a,b,p] of es){const de=dia(a),ha=dia(b),pr=num(p);if(!de||!ha||!bien(pr,20,3000))continue;
+    for(const k in noches)if(k>=de&&k<=ha)noches[k]=pr}
+  const ocupado=oc.map(([a,b])=>[dia(a),dia(b)]).filter(([a,b])=>a&&b&&b>a);
+  return{noches,ocupado,minimo:min,limpieza:lim,antelacion:ant,whatsapp:String(v('whatsapp')||'').replace(/\D/g,'')};
+}
+let T=null;try{T=await deLaHoja()}catch(e){T=null}
+if(!T){const W=window.TARIFAS||{noches:{},ocupado:[],minimo:2,limpieza:0};T={...W,antelacion:0,whatsapp:''}}
+// Teléfono de WhatsApp si no viene de la hoja: con prefijo y sin espacios, p. ej. 34600111222
+const WHATSAPP=T.whatsapp||'';
+const ANTELACION=T.antelacion; // días de antelación mínima para llegar
+const MIN_NOCHES=T.minimo,NOCHE=T.noches,OCUPADO=T.ocupado,LIMPIEZA=T.limpieza;
+// -------------------------------------
+const $=i=>document.getElementById(i);
+// Traducción: texto en español → inglés. Si cambias un texto arriba, cámbialo también aquí.
+const EN={
+"El piso": "The flat",
+"Fechas y precios": "Dates and prices",
+"La zona": "The area",
+"Tu casa junto a Granada, con sitio para aparcar": "Your home next to Granada, with parking included",
+"Piso de dos dormitorios en el centro de Churriana de la Vega. Reservas directamente con el propietario, sin comisiones de plataformas.": "A two-bedroom flat in the centre of Churriana de la Vega. Book directly with the owner, with no platform fees.",
+"Ver días libres": "See available dates",
+"<b>Dos dormitorios</b>Uno doble y otro con camas individuales": "<b>Two bedrooms</b>One double, one with single beds",
+"<b>Hasta cinco</b>personas": "<b>Up to five</b>guests",
+"<b>Garaje incluido</b>en el mismo edificio": "<b>Garage included</b>in the same building",
+"<b>Planta baja</b>con patio comunitario peatonal": "<b>Ground floor</b>off a car-free shared courtyard",
+"El piso por dentro": "Inside the flat",
+"Cocina completa": "Full kitchen",
+"Horno, microondas, frigorífico, tostadora, hervidor y cafeteras italiana y Dolce Gusto.": "Oven, microwave, fridge, toaster, kettle, and moka and Dolce Gusto coffee makers.",
+"Fresco en verano": "Cool in summer",
+"Aire acondicionado en el salón y en el dormitorio doble, y ventiladores de techo.": "Air conditioning in the living room and double bedroom, plus ceiling fans.",
+"Para trabajar": "Room to work",
+"Wifi, escritorio y un ordenador con Windows que puedes usar.": "Wi-Fi, a desk and a Windows computer you can use.",
+"Para los niños": "For the kids",
+"Consola Wii con juegos como Wii Sports.": "A Wii console with games such as Wii Sports.",
+"Baño con bañera": "Bathroom with bathtub",
+"Secador y toallas preparadas para tu llegada.": "Hairdryer, and towels ready for your arrival.",
+"Entrada a tu ritmo": "Arrive at your own pace",
+"Recoges las llaves por tu cuenta, sin esperar a nadie.": "Self check-in: you pick up the keys yourself, with no waiting.",
+"Elige tus fechas": "Choose your dates",
+"Toca el día de llegada y después el de salida. Los días tachados están ocupados y los grises no se pueden elegir.": "Tap your arrival day, then your departure day. Crossed-out days are booked, and greyed-out days can't be selected.",
+"Llegada": "Arrival",
+"Salida": "Departure",
+"Noches": "Nights",
+"Limpieza": "Cleaning",
+"Total": "Total",
+"Personas": "Guests",
+"Pedir por WhatsApp": "Request on WhatsApp",
+"Borrar fechas": "Clear dates",
+"Pedir fechas no te compromete ni te cobra nada. El propietario te confirma el precio y la disponibilidad antes de reservar.": "Requesting dates is free and without obligation. The owner confirms the price and availability before you book.",
+"Pides las fechas": "You request your dates",
+"Se abre WhatsApp con el mensaje ya escrito.": "WhatsApp opens with the message already written.",
+"El propietario confirma": "The owner confirms",
+"Te responde y te explica cómo pagar la reserva.": "You get a reply explaining how to pay for your booking.",
+"Recibes las indicaciones": "You get directions",
+"Antes de llegar te enviamos cómo entrar y dónde aparcar.": "Before you arrive, we send you how to get in and where to park.",
+"Duermes tranquilo y Granada queda al lado": "Quiet nights, with Granada close by",
+"Churriana es un pueblo de la Vega de Granada, con tiendas y bares a pie y autobús a la capital.": "Churriana is a small town on the plain of Granada, with shops and bars within walking distance and a bus to the city.",
+"Centro de Granada<b>unos 15 min en coche</b>": "Granada city centre<b>about 15 min by car</b>",
+"Alhambra<b>unos 20 min</b>": "The Alhambra<b>about 20 min</b>",
+"Aeropuerto<b>unos 15 min</b>": "Airport<b>about 15 min</b>",
+"Sierra Nevada<b>unos 45 min</b>": "Sierra Nevada<b>about 45 min</b>",
+"Playa de Salobreña<b>unos 50 min</b>": "Salobreña beach<b>about 50 min</b>",
+"Vivienda de uso turístico<br>Registro de Turismo de Andalucía: VUT/GR/09578": "Licensed holiday rental<br>Andalusian Tourism Register: VUT/GR/09578",
+"Salón comedor con mesa para cuatro, sofá grande y ventana al fondo": "Living and dining room with a table for four, a large sofa and a window at the far end",
+"Fachada del edificio, de ladrillo y color ocre, bajo un cielo azul": "Front of the building, in brick and ochre, under a blue sky",
+"Principal": "Main",
+"Foto anterior": "Previous photo",
+"Foto siguiente": "Next photo",
+"Fotos del apartamento": "Photos of the flat",
+"Mes anterior": "Previous month",
+"Mes siguiente": "Next month",
+"Salón con sofá grande y aire acondicionado": "Living room with large sofa and air conditioning",
+"Salón y comedor": "Living and dining area",
+"Dormitorio doble": "Double bedroom",
+"Dormitorio con camas individuales": "Bedroom with single beds",
+"Escritorio en el segundo dormitorio": "Desk in the second bedroom",
+"Cocina": "Kitchen",
+"Cocina con mesa auxiliar": "Kitchen with side table",
+"Rincón de juegos con la Wii": "Games corner with the Wii",
+"Patio de entrada al portal": "Courtyard leading to the entrance",
+"Entrada desde la calle": "Entrance from the street",
+"Garaje del edificio": "The building's garage",
+"ocupado": "booked",
+"no disponible": "not available",
+"Elige el día": "Choose a day",
+"Ahora, el día de salida": "Now your departure day"
+};
+let idioma='es';
+const t=x=>idioma==='en'?EN[x]||x:x,LOC=()=>idioma==='en'?'en-GB':'es-ES';
+const FOTOS=[['salon','Salón con sofá grande y aire acondicionado'],['salon-comedor','Salón y comedor'],['dormitorio-doble','Dormitorio doble'],['dormitorio-individual','Dormitorio con camas individuales'],['dormitorio-escritorio','Escritorio en el segundo dormitorio'],['cocina','Cocina'],['cocina-2','Cocina con mesa auxiliar'],['bano','Baño con bañera'],['juegos','Rincón de juegos con la Wii'],['patio','Patio de entrada al portal'],['entrada','Entrada desde la calle'],['garaje','Garaje del edificio']];
+const gal=$('gal');
+gal.innerHTML=FOTOS.map(f=>`<figure><img src="fotos/${f[0]}.jpg" alt="${f[1]}" width="1440" height="960" loading="lazy"><figcaption data-t>${f[1]}</figcaption></figure>`).join('');
+const paso=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('ant').onclick=()=>paso(-1);$('sig').onclick=()=>paso(1);
+gal.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();paso(e.key==='ArrowRight'?1:-1)}};
+
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fecha=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const mas=(s,n)=>{const d=fecha(s);d.setDate(d.getDate()+n);return iso(d)};
+const ocupada=s=>!(s in NOCHE)||OCUPADO.some(r=>s>=r[0]&&s<r[1]);
+const largo=s=>fecha(s).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const euros=n=>idioma==='en'?'€'+n.toLocaleString('en-GB'):n.toLocaleString('es-ES')+' €';
+const hoy=iso(new Date());
+let ini=null,fin=null,mes=0;
+const noches=(a,b)=>{const r=[];for(let s=a;s<b;s=mas(s,1))r.push(s);return r};
+const cabe=(a,b)=>{const n=noches(a,b);return n.length>=MIN_NOCHES&&!n.some(ocupada)};
+const primera=mas(hoy,ANTELACION);
+const llegada=s=>s>=primera&&cabe(s,mas(s,MIN_NOCHES));
+const activa=s=>(ini&&!fin&&s>ini&&cabe(ini,s))||llegada(s);
+
+function pintaMes(k){
+  const h=fecha(hoy),p=new Date(h.getFullYear(),h.getMonth()+k,1),n=new Date(p.getFullYear(),p.getMonth()+1,0).getDate();
+  let h7=(idioma==='en'?['M','T','W','T','F','S','S']:['L','M','X','J','V','S','D']).map(x=>`<span aria-hidden="true">${x}</span>`).join('')+'<i></i>'.repeat((p.getDay()+6)%7);
+  for(let d=1;d<=n;d++){const s=iso(new Date(p.getFullYear(),p.getMonth(),d));
+    const c=s===ini||s===fin?'end':ini&&fin&&s>ini&&s<fin?'mid':'',ok=activa(s)||c,oc=s>=hoy&&ocupada(s);
+    h7+=`<button type="button" data-d="${s}" class="${c}${oc?' ocu':''}" ${ok?'':'disabled'} aria-pressed="${!!c}" aria-label="${fecha(s).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}${ok?'':', '+t(oc?'ocupado':'no disponible')}">${d}</button>`}
+  return `<div><h3>${p.toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</h3><div class="days">${h7}</div></div>`;
+}
+function pinta(){
+  $('cal').innerHTML=pintaMes(mes)+pintaMes(mes+1);
+  $('mesant').disabled=mes===0;$('messig').disabled=mes>=11;
+  $('r1').textContent=ini?largo(ini):t('Elige el día');$('r2').textContent=fin?largo(fin):t('Elige el día');
+  const l=ini&&fin?noches(ini,fin):[],sub=l.reduce((a,s)=>a+NOCHE[s],0),tot=sub+LIMPIEZA;
+  $('r3').textContent=l.length?`${l.length} · ${euros(sub)}`:'–';$('r5').textContent=euros(LIMPIEZA);$('r4').textContent=l.length?euros(tot):'–';
+  $('aviso').textContent=ini&&!fin?t('Ahora, el día de salida'):idioma==='en'?`Minimum ${MIN_NOCHES} nights`:`Mínimo ${MIN_NOCHES} noches`;
+  const w=$('wa'),p=$('pers').value;
+  if(l.length){const m=idioma==='en'?`Hello, I'm interested in the flat in Churriana. Arrival: ${largo(ini)}. Departure: ${largo(fin)} (${l.length} nights). Guests: ${p}. Total on the website: ${euros(tot)}. Is it available?`:`Hola, me interesa el apartamento de Churriana. Llegada: ${largo(ini)}. Salida: ${largo(fin)} (${l.length} noches). Personas: ${p}. Total en la web: ${euros(tot)}. ¿Está disponible?`;
+    w.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`;w.target='_blank';w.rel='noopener';w.setAttribute('aria-disabled','false')}
+  else{w.removeAttribute('href');w.setAttribute('aria-disabled','true')}
+}
+$('cal').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;const s=b.dataset.d;
+  if(ini&&!fin&&s>ini&&cabe(ini,s))fin=s;else if(llegada(s)){ini=s;fin=null}
+  pinta();document.querySelector(`[data-d="${s}"]`)?.focus()};
+$('mesant').onclick=()=>{mes--;pinta()};$('messig').onclick=()=>{mes++;pinta()};
+$('borrar').onclick=()=>{ini=fin=null;pinta()};$('pers').onchange=pinta;
+// Idioma: se guarda el texto original y se cambia por el otro.
+const textos=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.innerHTML]);
+const attrs=['alt','aria-label'].flatMap(a=>[...document.querySelectorAll(`[${a}]`)].filter(e=>EN[e.getAttribute(a)]).map(e=>[e,a,e.getAttribute(a)]));
+function pon(l){
+  idioma=l;document.documentElement.lang=l;
+  for(const[e,x]of textos)e.innerHTML=t(x);
+  for(const[e,a,x]of attrs)e.setAttribute(a,t(x));
+  for(const x of['es','en'])$('l-'+x).setAttribute('aria-pressed',x===l);
+  pinta();
+}
+for(const x of['es','en'])$('l-'+x).onclick=()=>{pon(x);try{localStorage.setItem('idioma',x)}catch{}};
+let guardado=null;try{guardado=localStorage.getItem('idioma')}catch{}
+pon(location.hash==='#en'?'en':guardado==='es'||guardado==='en'?guardado:/^(es|ca|gl|eu)/i.test(navigator.language||'es')?'es':'en');
+})();
+</script>
+</body>
+</html>
